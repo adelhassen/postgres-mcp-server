@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "postgres-server": {
+      "type": "stdio",
+      "command": "poetry",
+      "args": ["-C", "/Users/adelhassen/data_science/fpds_jan_2026/postgres-mcp-server", "run", "python", "postgres-mcp-server/main.py"]
+    }
+  }
+}

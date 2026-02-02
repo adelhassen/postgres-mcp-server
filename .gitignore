@@ -17,7 +17,6 @@ ENV/
 poetry.lock
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo
