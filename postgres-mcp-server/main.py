@@ -25,6 +25,19 @@ DB_CONFIG = {
 #  - Run the query against the Postgres database
 #  - Return the rows as a list of dictionaries (column_name → value)
 # Hint: Use the same psycopg2 connection pattern shown in `get_schema`.
+@mcp.tool()
+async def execute_sql(query: str) -> List[Dict]:
+    """
+    Execute a SQL query and return the results as a list of dictionaries.
+    """
+
+    with psycopg2.connect(**DB_CONFIG) as conn:
+        with conn.cursor() as cur:
+            cur.execute(query)
+            columns = [desc[0] for desc in cur.description]
+            rows = [dict(zip(columns, r)) for r in cur.fetchall()]
+    return rows
+
 
 
 # TODO: Implement a third MCP tool called `list_tables`
@@ -32,6 +45,19 @@ DB_CONFIG = {
 #  - Take no inputs
 #  - Return the list of table names available in the current database
 # Hint: Query `information_schema.tables` and filter for `table_schema = 'public'`.
+@mcp.tool()
+async def list_tables() -> List[str]:
+    """Return a list of table names in the current database."""
+    sql = """
+        SELECT table_name
+        FROM information_schema.tables
+        WHERE table_schema = 'public'
+    """
+    with psycopg2.connect(**DB_CONFIG) as conn:
+        with conn.cursor() as cur:
+            cur.execute(sql)
+            tables = [r[0] for r in cur.fetchall()]
+    return tables
 
 @mcp.tool()
 async def get_schema(table: str) -> List[Dict]:
